@@ -6,6 +6,7 @@
 ## Work items
 | ID | 工作類型 | 功能域 | 項目 | 相依 | 狀態 | 完成條件 |
 |---|---|---|---|---|---|---|
+| KIT-043 | 規則／文件 | 提交政策 | 使用者親驗並明確授權後才提交，提交前同步檔頭／歷史／註解／文件 | KIT-042 | 完成；使用者已明確授權 commit／push | 通用政策一致、母版與隔離回歸通過；只推送 main，不發布套件 |
 | KIT-001 | 重構 | AI 協作模組 | 將 ITE EC 移植母版泛化為跨控制器、跨工作類型模組 | 無 | 完成 | 結構、技能、安裝、驗證、打包全部通過 |
 | KIT-002 | Bug fix | Antigravity 載入 | 修正 workspace rule 未引用共用核心並完成三工具環境驗收 | KIT-001 | 完成 | Antigravity 規則可追溯至 `AGENTS.md`、regression 通過、三工具驗收有明確證據 |
 | KIT-003 | 文件／封裝 | 可攜套件 | 新增套件根目錄 README，重建可直接安裝到其他專案的 7z | KIT-002 | 完成 | README 位於封裝根目錄、不覆蓋目標 README、乾淨與既有 README 目標安裝通過、封裝清單與完整性通過 |
@@ -48,6 +49,15 @@
 | KIT-040 | 功能開發／Bug fix | 更新工具 | `update-zhanlu.ps1` 改為以 GitHub 正式 Release 更新，並修正在目標專案根目錄執行會對韌體 repo `git pull` | KIT-039 | 完成 | 不執行 Git 更新命令；digest、asset 名稱、版本與路徑檢查；離線 regression 通過；三方共識 |
 | KIT-041 | 功能開發 | 更新工具 | 無 7-Zip 環境採方案 A：明確停止訊息、安裝指引與 `-Local` 替代路線 | KIT-040 | 完成 | 訊息含安裝與替代路線；停止時未下載、未建暫存、專案零修改；`-WhatIf`／`-Local` 無 7z 可用；regression 通過 |
 | KIT-042 | 文件／封裝 | 發布 | 將已驗證的 v4.12.0 推送至 `richardjheng/zhanlu` 並發布 GitHub Release | KIT-041 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
+
+## KIT-043 提交政策修正（2026-12-11）
+- 使用者於 2026-12-08 要求所有變更預設不提交，只有使用者親自驗證確認無誤並明確指示後才可提交；提交前檢查檔頭、Revision History、註解與相關文件。
+- 原暫存修改基於 4.6.0，當時以 KIT-017 追蹤；新版 KIT-017 已用於發布紀錄，因此前移至 4.12.0 main 時改編 KIT-043，保留既有工作歷史。
+- 2026-12-11 使用者明確要求將既有變更 commit／push；僅前移核心、移植技能、兩份 README 與 TODO 範本的政策差異，不回退新版功能。
+- 不升版、不改 tags、不發布或替換既有套件、不更新產品端安裝；Release 更新使用者仍取得既有已發布版本。母版的作用中工作紀錄不進可攜套件。
+- 既有 Release 未包含本政策；下次 Release 必須升版並納入此政策，不能只靠相同的 4.12.0 版號判定已安裝。
+- 本輪母版 verifier 與 diff whitespace 檢查通過；隔離 regression 完成 187 項檢查，包含安裝／升級與作用中文件保留。本機缺少 v4.8.1 tag，該舊版升級案例略過，不宣稱執行。外層 PowerShell 將 Git 使用者 ignore 存取警告轉成 NativeCommandError 並回傳 1；已用「stderr warning、子程序 exit 0」最小案例重現外層同樣回傳 1，與 regression 全數 assertion 通過及完成清理分列，未抑制測試失敗。
+- 提交前已核對五份通用政策差異、技能與範本提交規則一致；保留新版其他內容。先前 4.6.0 驗證屬歷史，不代替本輪結果。
 
 ## 已完成項目：KIT-042
 - 範圍：依使用者指示放棄工作區 `AGENTS.md` 的 Agora 寫入區塊（非本專案修改，Agora 端修正中）；版本升為 4.12.0（`module.json`、`project.md`、兩份 README）；推送 `main`（含 KIT-040 `bdc3e6b`、KIT-041 `ad6afea`）與 annotated tag `v4.12.0` 至 `richardjheng`，建立 Release 並上傳 `dist/zhanlu-v4.12.0.7z`。Release 說明含 v4.11.0 以前專案的首次遷移步驟。

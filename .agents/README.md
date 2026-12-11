@@ -2,6 +2,10 @@
 
 本模組把同一套專案規則、專案事實、資料索引與工作流程提供給 Claude Code、Codex 與 Antigravity。它不限定 EC，也適用於 PD、lighting、keyboard controller 及其他嵌入式韌體；工作類型可為 bug fix、程式碼整合、韌體移植或硬體 bring-up。
 
+## 修改、驗收與提交
+
+所有修改預設保留未提交。只有使用者親自驗證確認無誤並明確指示，AI 才能 stage／commit／amend；build 成功或 AI 審查不代表提交授權。提交前須同步檢查受影響檔頭的版號與日期、Revision History、註解及相關文件，保留可追溯歷史。完整規則以 `AGENTS.md` 的〈通用工作流程〉與〈Git 規則〉為準。
+
 ## 單一真相來源
 
 | 內容 | 唯一來源 | 是否隨套件複製 |

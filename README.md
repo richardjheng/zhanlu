@@ -6,6 +6,10 @@
 
 支援的工作包含 Bug 修正、程式碼整合、跨晶片／跨架構移植、硬體 bring-up、架構設計、多專案收斂與程式碼審查；領域涵蓋 EC、USB PD、lighting、keyboard controller，以及 ITE EC 專門移植。
 
+## 修改、驗收與提交
+
+所有修改預設保留未提交。只有使用者親自驗證確認無誤並明確指示，AI 才能 stage／commit／amend；build 成功或 AI 審查不代表提交授權。提交前須同步檢查受影響檔頭的版號與日期、Revision History、註解及相關文件，保留可追溯歷史。完整規則以 `AGENTS.md` 的〈通用工作流程〉與〈Git 規則〉為準。
+
 ## 前置需求
 
 - Windows 與 Windows PowerShell 5.1 以上；五支腳本都以 `powershell.exe` 執行。

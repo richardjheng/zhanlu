@@ -81,7 +81,7 @@
 5. 僅修改目標專案內、屬於本 work item 的必要檔案。
 6. 執行與風險相稱的 build、test、static analysis、log 或實板驗證。
 7. 更新 `TODO.md` 的狀態、差異、決策、證據與尚未完成項目。
-8. 實作型 work item 驗證乾淨後，stage 本項檔案並建立一筆中文 commit；不要 push。
+8. 完成修改與驗證後保留未提交，交由使用者親自驗證；只有使用者確認無誤並明確指示提交後，才 stage 本項檔案並建立中文 commit。編譯成功、AI 審查或工作項目完成皆不構成提交授權；不要 push。
 
 ## 變更邊界
 - 不猜測 register value、pin、polarity、timing、delay、reset sequence 或 power rail ordering。
@@ -101,7 +101,10 @@
 - 整合與移植需比較來源與目標行為；bring-up 需保留 log、量測或波形依據。
 
 ## Git 規則
-- 每筆 commit 只對應一個已完成且已驗證的 work item，message 使用簡潔中文。
+- 所有修改預設不 stage、不 commit、不 amend；須使用者親自驗證確認無誤並明確指示，才可執行該次授權範圍內的提交。此規則同樣適用模組母版、文件與工具修改；不得透過其他 AI 或自動收尾工具繞過使用者驗收與提交授權。
+- 每筆 commit 只對應一個已完成且已驗證、並經使用者明確授權提交的 work item，message 使用簡潔中文。
+- 提交前檢查並同步更新受影響檔案的檔頭（含 `@version`、`@date`）、Revision History、註解與相關文件；保留既有歷史並與實際內容及驗證範圍一致。能追溯的缺漏先補齊，無依據不得杜撰；不適用的欄位不強行新增。
+- 若上述提交前整理改變了使用者已驗證的實作或組態，重新執行受影響驗證並交回使用者確認；不可沿用過期驗收。
 - 目標專案的 commit 只包含韌體原始碼變更。模組檔案（`.agents/`、`.claude/` 與根目錄模組檔）不進目標專案版控，因此不 stage、不 commit，`TODO.md` 的更新也不併入 commit。
 - 模組母版本身照常版控，本規則只適用安裝到目標專案的那一份。
 - 發現模組檔案已被目標 repository 追蹤時，先回報並提供 `git rm -r --cached` 的修復步驟，不自行執行。
