@@ -6,7 +6,7 @@
 ## Work items
 | ID | 工作類型 | 功能域 | 項目 | 相依 | 狀態 | 完成條件 |
 |---|---|---|---|---|---|---|
-| KIT-046 | 規則／範本 | 規範與範本 | commit message 分級標準（issue #1 追蹤第 3 項） | KIT-045 | 已完成，待動態驗證 | 新增 `.agents/templates/commit-message.md`、`AGENTS.md:106` 引用、範本與文件同步、不升版、verify／regression／`git diff --check` 通過 |
+| KIT-046 | 規則／範本 | 規範與範本 | commit message 分級標準（issue #1 追蹤第 3 項） | KIT-045 | 完成 | 新增 `.agents/templates/commit-message.md`、`AGENTS.md:106` 引用、範本與文件同步、不升版、verify／regression／`git diff --check` 通過 |
 | KIT-045 | 文件／封裝 | 發布 | 修正 KIT-044 遺留文件並發布 v4.13.0 至 `richardjheng/zhanlu` | KIT-044 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
 | KIT-044 | 文件／重構 | 規範與套件 | zhanlu v4.13.0（issue #1 三方共識落實） | KIT-043 | 完成 | 量測證據去重、臨時檔與通用提交授權邊界、schema 與跨機邊界說明、升版 4.13.0 與 regression 覆蓋 |
 | KIT-043 | 規則／文件 | 提交政策 | 使用者親驗並明確授權後才提交，提交前同步檔頭／歷史／註解／文件 | KIT-042 | 完成；使用者已明確授權 commit／push | 通用政策一致、母版與隔離回歸通過；只推送 main，不發布套件 |
@@ -55,7 +55,8 @@
 
 ## 已完成項目：KIT-046
 - 範圍：新增 `.agents/templates/commit-message.md`（分級標準、條件必填、backport 驗證邊界、去敏、專案規範優先、審閱時機、範例與自查清單）；`AGENTS.md:106` 改為引用該範本並以 `project.md`「Commit 規範」為優先；`.agents/templates/project.md`〈專案限制〉新增選填「Commit 規範：無」與說明（不改 `projectSchema`）；`.agents/module.json` 的 `portableFiles` 加入 `.agents/templates/commit-message.md`（46 項）；`README.md` 與 `.agents/README.md` 補齊範本清單與欄位說明（含既有專案手動補欄提示）；`tests/regression.ps1` 補上安裝後範本存在與 `AGENTS.md` 引用路徑可解析的最小檢查。本項不升版（維持 4.13.0）。
-- 驗證結果：未經局部測試（依工作分派規範，不繞過指令白名單執行局部測試；待 Agora 收尾執行完整 `agora check`，包含 `verify-zhanlu.ps1 -PackageSource`、`tests/regression.ps1`、`git diff --check`）。
+- 驗證結果：Agora 收尾驗證（commit `503c853`）`exit=0`，`verify-zhanlu.ps1 -PackageSource` 通過（`portableFiles` 46 項）、`tests/regression.ps1` 通過、`git diff --check` 通過。合併後整合驗證（merge `7ac9fce`）`exit=0`。
+- 審查修正：範例拆分、自查清單補上條件必填項目，由本分派處理。
 
 ## 已完成項目：KIT-045
 - 範圍：修正 KIT-044 遺留文件（`TODO.md` 的 KIT-044 驗證結果、`README.md` 區分第一次安裝與 `update-zhanlu.ps1 -Local` 離線升級），由 Codex 經 Agora 分派完成（commit `52a183d`），使用者授權 Agora 代為 commit；合併進 main（merge `763aa43`）。推送 `main`（`f61a9d0..763aa43`，含 KIT-043 `f61a9d0`、KIT-044 `3755a24`／`d71ccec`、KIT-045 `52a183d`／`763aa43`）與 annotated tag `v4.13.0` 至 `richardjheng`，建立 Release 並上傳 `dist/zhanlu-v4.13.0.7z`。Release 說明列明 KIT-043 提交政策與 KIT-044 內容。
