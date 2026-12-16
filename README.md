@@ -33,7 +33,7 @@
 | 模組母版資料夾 | 直接在母版執行 `setup-zhanlu.ps1 -TargetPath <目標>`，或先用 `pack.ps1` 產生套件 |
 | 目標專案已裝過舊版模組 | 改用 `-Update`，見〈升級既有專案〉 |
 
-無網路環境或已有本機 clone 時，可改用 `update-zhanlu.ps1 -Local` 離線套用，詳見〈[升級既有專案](#升級既有專案)〉。
+第一次安裝可從本機 clone 或已解壓的套件直接執行 `setup-zhanlu.ps1`，安裝時不需要網路或 7-Zip。已安裝模組的專案若要離線升級，請從本機 zhanlu clone 執行 `update-zhanlu.ps1 -Local`，詳見〈[升級既有專案](#升級既有專案)〉。
 
 安裝器只複製 `.agents/module.json` 白名單內的共用檔案，並由 `.agents/templates/` 產生全新的專案層，所以不會把母版或其他專案的事實帶進來。
 
