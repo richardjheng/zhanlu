@@ -120,6 +120,7 @@ Get-Content .git\info\exclude | Select-String "zhanlu"
 | 唯讀基準 | `.agents/reference-projects/` 底下的路徑，或 `無` | 你 |
 | 機密或不可提交資料 | `.agents/resources/` 底下的路徑，或 `無` | 你 |
 | 必要硬體證據 | 有無主板與可取得的量測類型 | 你 |
+| Commit 規範（選填） | 公司或客戶 commit 規範的位置或要點，沒有填 `無` | 你 |
 
 五個容易填錯的地方：
 
@@ -131,6 +132,8 @@ Get-Content .git\info\exclude | Select-String "zhanlu"
 - **支援工作類型填 `不適用` 是有作用的。** 例如沒有實板就把硬體 bring-up 設為 `不適用`，AI 就不會提議那條路徑。全部填 `啟用` 等於這欄沒填。
 
 本模組不登記 Flash 指令，燒錄一律人工執行。
+
+**Commit 規範**：專案有自訂規範時填在 `.agents/project.md` 的「Commit 規範」（選填），未填時依 `.agents/templates/commit-message.md` 分級撰寫；親驗與提交授權仍依 `AGENTS.md`。既有專案升級不會改動作用中的 `project.md`，需要時自行加入此欄。
 
 ### 步驟 2：`.agents/context-index.md` — 資料放哪、去哪找
 
@@ -378,7 +381,7 @@ powershell -ExecutionPolicy Bypass -File .\zhanlu\setup-zhanlu.ps1 -TargetPath .
 
 - `AGENTS.md`、`CLAUDE.md`、`GEMINI.md`：三工具入口與共用核心。
 - `.agents/module.json`：版本、skills 與可攜檔案白名單。
-- `.agents/templates/`：新專案的 project、context-index、TODO 範本，以及編輯器設定與 workspace 範本。
+- `.agents/templates/`：新專案的 project、context-index、TODO 範本，commit message、影響分析與量測證據範本，以及編輯器設定與 workspace 範本。
 - `.agents/rules/`：Antigravity workspace rule。
 - `.agents/skills/`：11 個 canonical skills。
 - `.claude/skills/`：11 個 Claude skill 載入器。
