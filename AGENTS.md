@@ -92,7 +92,7 @@
 - 專案內部另有不得修改的路徑時，登記於 `project.md` 的額外唯讀區域。
 - 不混合無關 work item，不重排無關程式碼；patch 必須可審查、可驗證、可回退。
 - 需求是分析或診斷時只提供證據與結論，不自行擴張為實作。
-- AI 臨時測試檔放 `.agents/resources/scratch/<WORK-ITEM-ID>/` 或系統暫存區，不放韌體原始碼樹；work item 完成時清除，或升格為證據移至 `resources/evidence/` 並登記；提交前確認未混入。
+- AI 臨時測試檔放 `.agents/resources/scratch/<WORK-ITEM-ID>/` 或系統暫存區，不放韌體原始碼樹；檔名採 `<類型>-<簡述>.<副檔名>`（小寫英數與連字號，類型限 `test` 測試程式／`probe` 探查腳本／`dump` 擷取輸出／`tmp` 其他，不得含客戶名稱、個人資訊或機密代號）；work item 完成時清除，或升格為證據移至 `resources/evidence/` 並登記；提交前確認未混入。
 
 ## 驗證原則
 - 每次修改至少提供一項可重現驗證；有建置系統時優先要求 build 無 error 且無新增 warning。

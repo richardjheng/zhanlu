@@ -1,4 +1,4 @@
-# 湛盧 Zhanlu — 嵌入式韌體 AI 協作模組 v4.13.0
+# 湛盧 Zhanlu — 嵌入式韌體 AI 協作模組 v4.14.0
 
 > 湛盧為十大名劍之首，仁道之劍：持劍者無道，劍自去之。本模組同理——不守規則、不留證據、靠猜作答，它就不為你所用。
 
@@ -29,7 +29,7 @@
 | 你手上的東西 | 正確做法 |
 |---|---|
 | GitHub repository | `git clone` 到目標專案內或機器上任一位置，再執行 `setup-zhanlu.ps1 -TargetPath <目標>` |
-| 壓縮套件 `zhanlu-v4.13.0.7z` | 解壓到暫存資料夾，再對目標專案執行 `setup-zhanlu.ps1` |
+| 壓縮套件 `zhanlu-v4.14.0.7z` | 解壓到暫存資料夾，再對目標專案執行 `setup-zhanlu.ps1` |
 | 模組母版資料夾 | 直接在母版執行 `setup-zhanlu.ps1 -TargetPath <目標>`，或先用 `pack.ps1` 產生套件 |
 | 目標專案已裝過舊版模組 | 改用 `-Update`，見〈升級既有專案〉 |
 
@@ -68,8 +68,8 @@ git status --porcelain
 不要直接把壓縮檔覆蓋解壓到目標 repository。請先解壓到暫存或相鄰資料夾，再執行安裝器；安裝器會在寫入前檢查所有衝突。
 
 ```powershell
-$archive = 'D:\transfer\zhanlu-v4.13.0.7z'
-$kitDir = 'D:\transfer\zhanlu-v4.13.0'
+$archive = 'D:\transfer\zhanlu-v4.14.0.7z'
+$kitDir = 'D:\transfer\zhanlu-v4.14.0'
 $target = 'D:\work\target-firmware-project'
 
 7z x $archive "-o$kitDir"
@@ -374,6 +374,7 @@ powershell -ExecutionPolicy Bypass -File .\zhanlu\setup-zhanlu.ps1 -TargetPath .
 ## 跨機交接邊界
 
 - 鏡像範圍不是整包 `.agents/`，而是經授權的專案層、`context-index.md` 指向的必要證據，以及對應工作樹；受限規格與量測資料依授權決定是否帶出。
+- 授權清單（哪些檔案可從哪台機器傳到哪台）由交接工具維護並經使用者核准；zhanlu 只提供資料位置（`context-index.md`）與機密欄（`project.md`「機密或不可提交資料」）。
 - 接收端以證據快照（base commit、diff SHA-256、`CFG-xx`、binary SHA-256）重新核對；不符者只作歷史參考，不算本次驗證。
 - 接收端需自行確認本機 `.git/info/exclude` 仍隔離模組檔；Git 忽略規則不限制檔案傳輸。
 
