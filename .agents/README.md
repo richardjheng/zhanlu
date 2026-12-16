@@ -19,6 +19,7 @@
 | Claude skill 載入器 | `.claude/skills/*/SKILL.md` | 是，只指向通用 skill |
 | 欄位合法值 schema | `.agents/module.json` 的 `projectSchema` | 是，擴充一律回母版改再 `-Update` 下發 |
 | 編輯器設定 | `.agents/templates/vscode-settings.json`、`workspace.code-workspace` | 是，安裝時只在目標缺少時產生一次 |
+| Commit message 標準 | `.agents/templates/commit-message.md` | 是 |
 | SPEC、schematic、log 等 | `.agents/resources/` | 只複製 `.gitignore`，內容每案掛載 |
 | golden reference | `.agents/reference-projects/` | 只複製 `.gitignore`，內容每案掛載或登記外部唯讀路徑 |
 

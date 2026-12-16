@@ -255,6 +255,14 @@ try { Get-Location | Out-String } catch { $Host.UI.WriteLine($_.Exception.ToStri
     }
     $evidenceTemplate = Join-Path $alpha '.agents/templates/measurement-evidence.md'
     Assert-Case (Test-Path -LiteralPath $evidenceTemplate -PathType Leaf) 'Installed copy includes measurement-evidence template'
+    $commitTemplateRel = '.agents/templates/commit-message.md'
+    $commitTemplate = Join-Path $alpha $commitTemplateRel
+    Assert-Case (Test-Path -LiteralPath $commitTemplate -PathType Leaf) 'Installed copy includes commit-message template'
+    $installedCoreText = [System.IO.File]::ReadAllText((Join-Path $alpha 'AGENTS.md'))
+    $commitTemplateResolved = [System.IO.Path]::GetFullPath((Join-Path $alpha $commitTemplateRel))
+    Assert-Case ($installedCoreText.Contains($commitTemplateRel) -and
+        $commitTemplateResolved -eq [System.IO.Path]::GetFullPath($commitTemplate) -and
+        (Test-Path -LiteralPath $commitTemplateResolved -PathType Leaf)) 'AGENTS.md references resolvable commit-message template'
     $evidenceHeading = '## ' + (-join @([char]0x91CF, [char]0x6E2C, [char]0x8B49, [char]0x64DA, [char]0x683C, [char]0x5F0F))
     foreach ($skillName in @('bug-fix', 'hardware-bringup')) {
         $skillPath = Join-Path $alpha ".agents/skills/$skillName/SKILL.md"

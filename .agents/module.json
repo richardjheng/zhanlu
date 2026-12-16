@@ -116,6 +116,7 @@
     ".agents/templates/TODO.md",
     ".agents/templates/impact-analysis.md",
     ".agents/templates/measurement-evidence.md",
+    ".agents/templates/commit-message.md",
     ".agents/templates/vscode-settings.json",
     ".agents/templates/workspace.code-workspace",
     ".agents/rules/project-context.md",
