@@ -6,7 +6,7 @@
 ## Work items
 | ID | 工作類型 | 功能域 | 項目 | 相依 | 狀態 | 完成條件 |
 |---|---|---|---|---|---|---|
-| KIT-045 | 文件／封裝 | 發布 | 修正 KIT-044 遺留文件並發布 v4.13.0 至 `richardjheng/zhanlu` | KIT-044 | 進行中 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
+| KIT-045 | 文件／封裝 | 發布 | 修正 KIT-044 遺留文件並發布 v4.13.0 至 `richardjheng/zhanlu` | KIT-044 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
 | KIT-044 | 文件／重構 | 規範與套件 | zhanlu v4.13.0（issue #1 三方共識落實） | KIT-043 | 完成 | 量測證據去重、臨時檔與通用提交授權邊界、schema 與跨機邊界說明、升版 4.13.0 與 regression 覆蓋 |
 | KIT-043 | 規則／文件 | 提交政策 | 使用者親驗並明確授權後才提交，提交前同步檔頭／歷史／註解／文件 | KIT-042 | 完成；使用者已明確授權 commit／push | 通用政策一致、母版與隔離回歸通過；只推送 main，不發布套件 |
 | KIT-001 | 重構 | AI 協作模組 | 將 ITE EC 移植母版泛化為跨控制器、跨工作類型模組 | 無 | 完成 | 結構、技能、安裝、驗證、打包全部通過 |
@@ -51,6 +51,14 @@
 | KIT-040 | 功能開發／Bug fix | 更新工具 | `update-zhanlu.ps1` 改為以 GitHub 正式 Release 更新，並修正在目標專案根目錄執行會對韌體 repo `git pull` | KIT-039 | 完成 | 不執行 Git 更新命令；digest、asset 名稱、版本與路徑檢查；離線 regression 通過；三方共識 |
 | KIT-041 | 功能開發 | 更新工具 | 無 7-Zip 環境採方案 A：明確停止訊息、安裝指引與 `-Local` 替代路線 | KIT-040 | 完成 | 訊息含安裝與替代路線；停止時未下載、未建暫存、專案零修改；`-WhatIf`／`-Local` 無 7z 可用；regression 通過 |
 | KIT-042 | 文件／封裝 | 發布 | 將已驗證的 v4.12.0 推送至 `richardjheng/zhanlu` 並發布 GitHub Release | KIT-041 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
+
+## 已完成項目：KIT-045
+- 範圍：修正 KIT-044 遺留文件（`TODO.md` 的 KIT-044 驗證結果、`README.md` 區分第一次安裝與 `update-zhanlu.ps1 -Local` 離線升級），由 Codex 經 Agora 分派完成（commit `52a183d`），使用者授權 Agora 代為 commit；合併進 main（merge `763aa43`）。推送 `main`（`f61a9d0..763aa43`，含 KIT-043 `f61a9d0`、KIT-044 `3755a24`／`d71ccec`、KIT-045 `52a183d`／`763aa43`）與 annotated tag `v4.13.0` 至 `richardjheng`，建立 Release 並上傳 `dist/zhanlu-v4.13.0.7z`。Release 說明列明 KIT-043 提交政策與 KIT-044 內容。
+- 發布前驗證：合併後整合驗證 exit=0（verify 通過、portableFiles 45；regression 194 項通過，含 v4.8.1 舊版安裝與升級案例；`git diff --check` 通過）；`pack.ps1` 產出 45 個檔案；`7z t` OK。
+- 已完成：tag `v4.13.0` 指向 commit `763aa43`；Release「湛盧 v4.13.0」非草稿、非預發布，API `releases/latest` 為 v4.13.0。
+- 下載回驗：55,583 bytes；SHA-256 `1E90661518B6FDDD2526F4DC77CC462B3D5A91B3B71B48C2078F620AC12D0C00`，與本地及 API asset `digest` 一致；`7z t` Everything is Ok，45 個檔案。
+- 相關：issue #1 已回覆三方共識與跨機交接授權清單約定（清單由 dual-pc-dev 維護，zhanlu 本版不因此改檔）。
+- 仍待驗證：以新版 `update-zhanlu.ps1` 對真實已安裝專案從 Release 升級。
 
 ## 已完成項目：KIT-044
 - 範圍：新增 `.agents/templates/measurement-evidence.md` 並列入 `.agents/module.json` 的 `portableFiles`（相對路徑以 `.agents/templates/` 為基準）；`bug-fix` 與 `hardware-bringup` 的〈量測證據格式〉改為引用 `../../templates/measurement-evidence.md`；`AGENTS.md` 新增 AI 臨時測試檔位置邊界，並在 Git 規則補上自動化工具與其他 AI 不構成提交授權之通用聲明（無特定工具耦合）；`README.md` 補充 `projectSchema` 適用邊界、跨機交接邊界與 `-Local` 離線路線連結；`.agents/module.json`、`.agents/project.md`、`README.md`、`.agents/README.md` 升版至 `4.13.0`；`tests/regression.ps1` 新增技能去重與引用路徑解析回歸測試。
