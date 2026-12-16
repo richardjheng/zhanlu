@@ -6,6 +6,7 @@
 ## Work items
 | ID | 工作類型 | 功能域 | 項目 | 相依 | 狀態 | 完成條件 |
 |---|---|---|---|---|---|---|
+| KIT-048 | 規則／文件 | 跨機交接 | 依 issue #1 界定 B 修訂 README〈跨機交接邊界〉 | KIT-047 | 文件完成，待驗證 | 明定授權範圍、機密路徑、Git 資料、DryRun 與接收端核對，維持可攜檔案無特定交接工具名稱，verify／regression／`git diff --check` 通過 |
 | KIT-047 | 規則／文件 | 規範與版本 | issue #1 追蹤第 1、2 項與升版 4.14.0 | KIT-046 | 完成 | `AGENTS.md` 補 scratch 檔名慣例、`README.md` 補授權清單說明、四檔升版 4.14.0、無工具耦合與殘留、verify／regression／`git diff --check` 通過 |
 | KIT-046 | 規則／範本 | 規範與範本 | commit message 分級標準（issue #1 追蹤第 3 項） | KIT-045 | 完成 | 新增 `.agents/templates/commit-message.md`、`AGENTS.md:106` 引用、範本與文件同步、不升版、verify／regression／`git diff --check` 通過 |
 | KIT-045 | 文件／封裝 | 發布 | 修正 KIT-044 遺留文件並發布 v4.13.0 至 `richardjheng/zhanlu` | KIT-044 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
@@ -54,9 +55,13 @@
 | KIT-041 | 功能開發 | 更新工具 | 無 7-Zip 環境採方案 A：明確停止訊息、安裝指引與 `-Local` 替代路線 | KIT-040 | 完成 | 訊息含安裝與替代路線；停止時未下載、未建暫存、專案零修改；`-WhatIf`／`-Local` 無 7z 可用；regression 通過 |
 | KIT-042 | 文件／封裝 | 發布 | 將已驗證的 v4.12.0 推送至 `richardjheng/zhanlu` 並發布 GitHub Release | KIT-041 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
 
+## 已完成項目：KIT-048
+- 範圍：依 issue #1 留言 `7762277740` 的界定 B 修訂 `README.md`〈跨機交接邊界〉，說明逐檔授權與鏡像設定、機密欄路徑、Git 歷史資料、清單異常時停止、DryRun 與刪除授權，並保留接收端證據及忽略規則核對。版本維持 4.14.0。
+- 驗證結果：待 Agora 收尾驗證（`verify-zhanlu.ps1 -PackageSource`、`tests/regression.ps1`、`git diff --check`）。
+
 ## 已完成項目：KIT-047
 - 範圍：`AGENTS.md`〈變更邊界〉第 95 行補上 scratch 檔名慣例（`<類型>-<簡述>.<副檔名>`，小寫英數與連字號，類型限 `test`／`probe`／`dump`／`tmp`，不含客戶、個人或機密識別）；`README.md`〈跨機交接邊界〉新增授權清單說明（由交接工具維護並經使用者核准，zhanlu 只提供 `context-index.md` 與 `project.md`「機密或不可提交資料」，無特定工具或 repository 耦合）；`.agents/module.json`、`.agents/project.md`、`README.md`、`.agents/README.md` 升版至 `4.14.0`。
-- 驗證結果：待 Agora 收尾驗證（`verify-zhanlu.ps1 -PackageSource`、`tests/regression.ps1`、`git diff --check`）。
+- 驗證結果：Agora 收尾驗證（commit `a287ee0`）`exit=0`。合併後整合驗證見 merge commit `c2cc3acee306efcf35099c8e5afd9039aa8fe2a8`，驗證結果摘要為 `exit=0`。
 
 ## 已完成項目：KIT-046
 - 範圍：新增 `.agents/templates/commit-message.md`（分級標準、條件必填、backport 驗證邊界、去敏、專案規範優先、審閱時機、範例與自查清單）；`AGENTS.md:106` 改為引用該範本並以 `project.md`「Commit 規範」為優先；`.agents/templates/project.md`〈專案限制〉新增選填「Commit 規範：無」與說明（不改 `projectSchema`）；`.agents/module.json` 的 `portableFiles` 加入 `.agents/templates/commit-message.md`（46 項）；`README.md` 與 `.agents/README.md` 補齊範本清單與欄位說明（含既有專案手動補欄提示）；`tests/regression.ps1` 補上安裝後範本存在與 `AGENTS.md` 引用路徑可解析的最小檢查。本項不升版（維持 4.13.0）。
