@@ -373,10 +373,12 @@ powershell -ExecutionPolicy Bypass -File .\zhanlu\setup-zhanlu.ps1 -TargetPath .
 
 ## 跨機交接邊界
 
-- 鏡像範圍不是整包 `.agents/`，而是經授權的專案層、`context-index.md` 指向的必要證據，以及對應工作樹；受限規格與量測資料依授權決定是否帶出。
-- 授權清單（哪些檔案可從哪台機器傳到哪台）由交接工具維護並經使用者核准；zhanlu 只提供資料位置（`context-index.md`）與機密欄（`project.md`「機密或不可提交資料」）。
-- 接收端以證據快照（base commit、diff SHA-256、`CFG-xx`、binary SHA-256）重新核對；不符者只作歷史參考，不算本次驗證。
-- 接收端需自行確認本機 `.git/info/exclude` 仍隔離模組檔；Git 忽略規則不限制檔案傳輸。
+- `.agents/` 內只傳授權清單逐檔列出的檔案，清單由交接工具維護並經使用者核准。`.agents/` 以外依使用者核准的鏡像設定傳輸。模組僅透過 `context-index.md` 提供資料位置，並透過 `project.md` 提供「機密或不可提交資料」欄位。
+- 機密資料應集中放在 `.agents/resources/`，機密欄也只能登記此目錄內的路徑。誤放在 `.agents/` 以外的 SPEC、log、build output 或本機設定無法由模組標示，須透過交接工具的敏感檔規則排除，並在 DryRun 確認。
+- 授權清單缺失或無效時，整次交接停止，不得改用其他設定繼續。DryRun 須呈現完整交接範圍，包含 Git 資料與未追蹤檔案。刪除目的端檔案須另行取得使用者授權。
+- `.git/info/exclude` 與 `git ls-files` 只反映目前的忽略及追蹤狀態，歷史 commit、stash 或未引用物件仍可能含有曾誤提交的機密。鏡像 `.git/` 須由使用者明確授權並確認可傳至目的端。無法確認時，從已核准的版本庫來源取得程式碼。
+- 接收端依證據快照（base commit、diff SHA-256、`CFG-xx`、binary SHA-256）重新核對。不符的證據僅供歷史參考。
+- 接收端確認本機 `.git/info/exclude` 仍隔離模組檔。Git 忽略規則只管版控，檔案傳輸依上述授權範圍執行。
 
 ## 套件包含內容
 
