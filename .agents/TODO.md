@@ -6,6 +6,7 @@
 ## Work items
 | ID | 工作類型 | 功能域 | 項目 | 相依 | 狀態 | 完成條件 |
 |---|---|---|---|---|---|---|
+| KIT-044 | 文件／重構 | 規範與套件 | zhanlu v4.13.0（issue #1 三方共識落實） | KIT-043 | 完成，待動態驗證 | 量測證據去重、臨時檔與通用提交授權邊界、schema 與跨機邊界說明、升版 4.13.0 與 regression 覆蓋 |
 | KIT-043 | 規則／文件 | 提交政策 | 使用者親驗並明確授權後才提交，提交前同步檔頭／歷史／註解／文件 | KIT-042 | 完成；使用者已明確授權 commit／push | 通用政策一致、母版與隔離回歸通過；只推送 main，不發布套件 |
 | KIT-001 | 重構 | AI 協作模組 | 將 ITE EC 移植母版泛化為跨控制器、跨工作類型模組 | 無 | 完成 | 結構、技能、安裝、驗證、打包全部通過 |
 | KIT-002 | Bug fix | Antigravity 載入 | 修正 workspace rule 未引用共用核心並完成三工具環境驗收 | KIT-001 | 完成 | Antigravity 規則可追溯至 `AGENTS.md`、regression 通過、三工具驗收有明確證據 |
@@ -49,6 +50,11 @@
 | KIT-040 | 功能開發／Bug fix | 更新工具 | `update-zhanlu.ps1` 改為以 GitHub 正式 Release 更新，並修正在目標專案根目錄執行會對韌體 repo `git pull` | KIT-039 | 完成 | 不執行 Git 更新命令；digest、asset 名稱、版本與路徑檢查；離線 regression 通過；三方共識 |
 | KIT-041 | 功能開發 | 更新工具 | 無 7-Zip 環境採方案 A：明確停止訊息、安裝指引與 `-Local` 替代路線 | KIT-040 | 完成 | 訊息含安裝與替代路線；停止時未下載、未建暫存、專案零修改；`-WhatIf`／`-Local` 無 7z 可用；regression 通過 |
 | KIT-042 | 文件／封裝 | 發布 | 將已驗證的 v4.12.0 推送至 `richardjheng/zhanlu` 並發布 GitHub Release | KIT-041 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
+
+## 已完成項目：KIT-044
+- 範圍：新增 `.agents/templates/measurement-evidence.md` 並列入 `.agents/module.json` 的 `portableFiles`（相對路徑以 `.agents/templates/` 為基準）；`bug-fix` 與 `hardware-bringup` 的〈量測證據格式〉改為引用 `../../templates/measurement-evidence.md`；`AGENTS.md` 新增 AI 臨時測試檔位置邊界，並在 Git 規則補上自動化工具與其他 AI 不構成提交授權之通用聲明（無特定工具耦合）；`README.md` 補充 `projectSchema` 適用邊界、跨機交接邊界與 `-Local` 離線路線連結；`.agents/module.json`、`.agents/project.md`、`README.md`、`.agents/README.md` 升版至 `4.13.0`；`tests/regression.ps1` 新增技能去重與引用路徑解析回歸測試。
+- 驗證結果：已完成檔案內容與 `git diff` 靜態檢視。
+- 仍待驗證：`verify-zhanlu.ps1 -PackageSource`、`tests/regression.ps1`（含 `v4.8.1` tag 升級案例）與 `git diff --check` 待完整驗證程序執行；Release 尚未發布。
 
 ## KIT-043 提交政策修正（2026-12-11）
 - 使用者於 2026-12-08 要求所有變更預設不提交，只有使用者親自驗證確認無誤並明確指示後才可提交；提交前檢查檔頭、Revision History、註解與相關文件。

@@ -253,6 +253,19 @@ try { Get-Location | Out-String } catch { $Host.UI.WriteLine($_.Exception.ToStri
         $result = Invoke-Child $installer @('-TargetPath', $target)
         Assert-Case ($result.Exit -eq 0) "Install $(Split-Path -Leaf $target)"
     }
+    $evidenceTemplate = Join-Path $alpha '.agents/templates/measurement-evidence.md'
+    Assert-Case (Test-Path -LiteralPath $evidenceTemplate -PathType Leaf) 'Installed copy includes measurement-evidence template'
+    $evidenceHeading = '## ' + (-join @([char]0x91CF, [char]0x6E2C, [char]0x8B49, [char]0x64DA, [char]0x683C, [char]0x5F0F))
+    foreach ($skillName in @('bug-fix', 'hardware-bringup')) {
+        $skillPath = Join-Path $alpha ".agents/skills/$skillName/SKILL.md"
+        $skillText = [System.IO.File]::ReadAllText($skillPath)
+        $refResolved = [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $skillPath) '../../templates/measurement-evidence.md'))
+        Assert-Case ($skillText.Contains($evidenceHeading) -and
+            $skillText.Contains('../../templates/measurement-evidence.md') -and
+            -not $skillText.Contains('raw sample') -and
+            $refResolved -eq [System.IO.Path]::GetFullPath($evidenceTemplate) -and
+            (Test-Path -LiteralPath $refResolved -PathType Leaf)) "Skill $skillName references measurement-evidence template without inline duplication"
+    }
     Assert-Ignored $repo 'alpha/AGENTS.md'
     Assert-Ignored $repo 'alpha/alpha.code-workspace'
     Assert-Ignored $repo 'beta/update-zhanlu.ps1'

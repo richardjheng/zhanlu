@@ -1,4 +1,4 @@
-# 湛盧 Zhanlu — 嵌入式韌體 AI 協作模組 v4.12.0
+# 湛盧 Zhanlu — 嵌入式韌體 AI 協作模組 v4.13.0
 
 > 湛盧為十大名劍之首，仁道之劍：持劍者無道，劍自去之。本模組同理——不守規則、不留證據、靠猜作答，它就不為你所用。
 
@@ -29,9 +29,11 @@
 | 你手上的東西 | 正確做法 |
 |---|---|
 | GitHub repository | `git clone` 到目標專案內或機器上任一位置，再執行 `setup-zhanlu.ps1 -TargetPath <目標>` |
-| 壓縮套件 `zhanlu-v4.12.0.7z` | 解壓到暫存資料夾，再對目標專案執行 `setup-zhanlu.ps1` |
+| 壓縮套件 `zhanlu-v4.13.0.7z` | 解壓到暫存資料夾，再對目標專案執行 `setup-zhanlu.ps1` |
 | 模組母版資料夾 | 直接在母版執行 `setup-zhanlu.ps1 -TargetPath <目標>`，或先用 `pack.ps1` 產生套件 |
 | 目標專案已裝過舊版模組 | 改用 `-Update`，見〈升級既有專案〉 |
+
+無網路環境或已有本機 clone 時，可改用 `update-zhanlu.ps1 -Local` 離線套用，詳見〈[升級既有專案](#升級既有專案)〉。
 
 安裝器只複製 `.agents/module.json` 白名單內的共用檔案，並由 `.agents/templates/` 產生全新的專案層，所以不會把母版或其他專案的事實帶進來。
 
@@ -66,8 +68,8 @@ git status --porcelain
 不要直接把壓縮檔覆蓋解壓到目標 repository。請先解壓到暫存或相鄰資料夾，再執行安裝器；安裝器會在寫入前檢查所有衝突。
 
 ```powershell
-$archive = 'D:\transfer\zhanlu-v4.12.0.7z'
-$kitDir = 'D:\transfer\zhanlu-v4.12.0'
+$archive = 'D:\transfer\zhanlu-v4.13.0.7z'
+$kitDir = 'D:\transfer\zhanlu-v4.13.0'
 $target = 'D:\work\target-firmware-project'
 
 7z x $archive "-o$kitDir"
@@ -102,6 +104,8 @@ Get-Content .git\info\exclude | Select-String "zhanlu"
 ### 步驟 1：`.agents/project.md` — 專案事實
 
 欄位的合法值由 `.agents/module.json` 的 `projectSchema` 定義，AI 在啟動確認時逐欄檢查。留著 `待確認` 只會列為警告，**填了合法範圍以外的值會判定為錯誤並停止實質工作**。
+
+> 現行 `projectSchema` 只適用產品類型 `NB` 與 ITE 晶片型號；若更換產品線或使用非 ITE 晶片，需先修改母版 `.agents/module.json` 的 `projectSchema` 再下發更新。
 
 | 欄位 | 合法值 | 誰來填 |
 |---|---|---|
@@ -363,6 +367,12 @@ powershell -ExecutionPolicy Bypass -File .\zhanlu\setup-zhanlu.ps1 -TargetPath .
 每個 repository 各裝一份，不要多個專案共用同一份 `.agents/`。共用檔案（核心規則與 skills）在各專案內容相同，差異只在專案層三份文件，這樣每個專案的事實、索引與工作進度才不會互相污染。
 
 換到新版模組時，對每個專案各跑一次 `-Update` 即可，專案層不受影響。
+
+## 跨機交接邊界
+
+- 鏡像範圍不是整包 `.agents/`，而是經授權的專案層、`context-index.md` 指向的必要證據，以及對應工作樹；受限規格與量測資料依授權決定是否帶出。
+- 接收端以證據快照（base commit、diff SHA-256、`CFG-xx`、binary SHA-256）重新核對；不符者只作歷史參考，不算本次驗證。
+- 接收端需自行確認本機 `.git/info/exclude` 仍隔離模組檔；Git 忽略規則不限制檔案傳輸。
 
 ## 套件包含內容
 
