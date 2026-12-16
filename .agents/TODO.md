@@ -6,6 +6,7 @@
 ## Work items
 | ID | 工作類型 | 功能域 | 項目 | 相依 | 狀態 | 完成條件 |
 |---|---|---|---|---|---|---|
+| KIT-050 | 驗證 | 更新工具 | 真實已安裝專案從 Release 升級至 v4.14.0 的驗證 | KIT-049 | 完成 | 安裝檔案與 tag 一致、專案層未改動、版控隔離正確、verify 通過、`-WhatIf` 顯示已是最新且 SHA-256 與 Release 一致 |
 | KIT-049 | 文件／封裝 | 發布 | 發布 v4.14.0 至 `richardjheng/zhanlu` | KIT-048 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
 | KIT-048 | 規則／文件 | 跨機交接 | 依 issue #1 界定 B 修訂 README〈跨機交接邊界〉 | KIT-047 | 完成 | 明定授權範圍、機密路徑、Git 資料、DryRun 與接收端核對，維持可攜檔案無特定交接工具名稱，verify／regression／`git diff --check` 通過 |
 | KIT-047 | 規則／文件 | 規範與版本 | issue #1 追蹤第 1、2 項與升版 4.14.0 | KIT-046 | 完成 | `AGENTS.md` 補 scratch 檔名慣例、`README.md` 補授權清單說明、四檔升版 4.14.0、無工具耦合與殘留、verify／regression／`git diff --check` 通過 |
@@ -55,6 +56,15 @@
 | KIT-040 | 功能開發／Bug fix | 更新工具 | `update-zhanlu.ps1` 改為以 GitHub 正式 Release 更新，並修正在目標專案根目錄執行會對韌體 repo `git pull` | KIT-039 | 完成 | 不執行 Git 更新命令；digest、asset 名稱、版本與路徑檢查；離線 regression 通過；三方共識 |
 | KIT-041 | 功能開發 | 更新工具 | 無 7-Zip 環境採方案 A：明確停止訊息、安裝指引與 `-Local` 替代路線 | KIT-040 | 完成 | 訊息含安裝與替代路線；停止時未下載、未建暫存、專案零修改；`-WhatIf`／`-Local` 無 7z 可用；regression 通過 |
 | KIT-042 | 文件／封裝 | 發布 | 將已驗證的 v4.12.0 推送至 `richardjheng/zhanlu` 並發布 GitHub Release | KIT-041 | 完成 | main、annotated tag 與 Release 可查，下載回驗 asset 的大小、SHA-256、API digest 與 7z 完整性均通過 |
+
+## 已完成項目：KIT-050
+- 範圍：使用者於 2026-12-16 在一個 Zephyr 架構的 ITE EC 韌體專案（已安裝 zhanlu）執行 `update-zhanlu.ps1` 從 Release 升級；主持方以唯讀方式檢查升級結果。紀錄不含專案名稱與本機路徑。
+- 版本：`module.json` 為 4.14.0、`projectKind=firmware`、portableFiles 46。
+- 檔案比對：46 個 portableFiles 與 tag `v4.14.0` 逐檔比對（忽略換行差異），44 個相同；`module.json` 僅 `projectKind` 由 `kit-source` 改為 `firmware`（安裝器預期行為）；根目錄 `README.md` 為 packageOnly，保留目標專案自己的 README（預期行為）。新範本 `commit-message.md`、`measurement-evidence.md` 已安裝。
+- 專案層：作用中 `project.md`、`context-index.md`、`TODO.md` 與升級時建立的 `.agents/.backup-<時間>` 備份逐位元組相同，升級未改動。
+- 版控隔離：`git ls-files` 無任何模組檔被追蹤；`.git/info/exclude` 僅一組 zhanlu 區塊；`git check-ignore` 確認 `AGENTS.md`、`.agents/`、`update-zhanlu.ps1` 皆被忽略。
+- 工具驗證：目標專案 `verify-zhanlu.ps1` 回報 Validation passed: zhanlu 4.14.0（exit 0）；`update-zhanlu.ps1 -WhatIf` 回報 4.14.0 → 4.14.0、已是最新，API 查得 asset SHA-256 `9892242392038EBC94F06B36384435785A6D015F8C79231CF18239C410C5664E`，與 KIT-049 下載回驗一致。
+- 限制：升級前版本無法從專案層備份判定（備份只含專案層三份文件）；未保留該次 `update-zhanlu.ps1` 的完整輸出；舊版（v4.11.0 以前）首次遷移路徑仍未於真實專案實測。
 
 ## 已完成項目：KIT-049
 - 範圍：發布 v4.14.0（KIT-046 commit message 分級標準與其審查修正、KIT-047 scratch 檔名慣例與升版、KIT-048 跨機交接界定 B）。推送 `main`（`b126e27..74392f0`）與 annotated tag `v4.14.0` 至 `richardjheng`，建立 Release 並上傳 `dist/zhanlu-v4.14.0.7z`。
